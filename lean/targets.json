@@ -24,6 +24,30 @@
           "value": "确定哪些正整数无法表示成两个素数的乘积加上第三个素数，其中三个素数必须两两不同。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero falls outside the domain, whereas one and sixty lie in the exception list. The question also applies to every positive integer above sixty.",
+        "correspondence": {
+          "conclusion": "For every positive integer, existence of the specified prime representation is equivalent to being outside the displayed collection of exceptions.",
+          "correspondence": "The target expresses positivity explicitly on a natural input, builds the representation from three existentially quantified natural primes, and uses nonmembership of the literal twenty-one-element list.",
+          "definitions": "The exception set is the finite collection given by the source DATA. A representation consists of two prime factors and a prime addend with all three primes pairwise distinct.",
+          "hypotheses": "The input ranges over all positive integers. The existential witnesses are natural primes and hence positive, and the three inequalities implement pairwise distinctness.",
+          "reviewer": "site-review-KgI_2UvNpMfrVKXA0uSwZaxnKlKfiJEL9G879mCYg3Y",
+          "scope": "The frozen question covers Zumkeller’s original completeness conjecture. The same OEIS entry separately records Vos Post’s bound on the prime addend and Seidov’s conjecture using subtraction.",
+          "source_statement": "OEIS A100952 defines the integers lacking a representation as the product of two primes plus a third distinct prime, lists twenty-one values, and asks in its first COMMENTS conjecture whether that list is complete."
+        },
+        "dependencies": "The frozen target imports Mathlib for natural-number primality and uses ordinary arithmetic, list membership, and logic. The fixed Vos Post declaration addresses its own logarithmically bounded claim.",
+        "domains": "The input is a natural number with positive value. Each witness is a natural number satisfying Mathlib primality.",
+        "evidence": {
+          "audit_sha256": "246a1a53372515d140dfba66b911833e6cec2381167d301fec1ab518b1d9326f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6cb087231ede997d284a40030464dfc24f800858fe24e8e48c6da6eb3d37ab07"
+        },
+        "nonvacuity": "The input eleven is positive and outside the list. It is the product of two and three plus five, with all three primes different.",
+        "preparer": "site-publication-c320d06b4be2672c9103a9930def9bb48b195ef8",
+        "reviewer": "site-review-KgI_2UvNpMfrVKXA0uSwZaxnKlKfiJEL9G879mCYg3Y",
+        "source_sha256": "1e9ac5b20ce0e83e40d7fc75d7fdd2231e6e138af56a1d8582d07f52dbaeb97f",
+        "target_digest": "d7c11251b44a6c564f225fee58e04495bd9a826eccd62ade528e5167d12a0f50"
+      },
       "source": {
         "authors": [
           "Reinhard Zumkeller"
@@ -34,7 +58,7 @@
         "revision": "c320d06b4be2672c9103a9930def9bb48b195ef8",
         "sha256": "1e9ac5b20ce0e83e40d7fc75d7fdd2231e6e138af56a1d8582d07f52dbaeb97f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d7c11251b44a6c564f225fee58e04495bd9a826eccd62ade528e5167d12a0f50"
     }
   }
