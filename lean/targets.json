@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-224839-8F48-ZumkellerA100952CompletenessConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let\n\n$$\n\\begin{aligned}\nE=\\{&1,2,3,4,5,6,7,8,9,10,12,\\\\\n    &14,15,16,18,20,24,30,36,42,60\\}.\n\\end{aligned}\n$$\n\nIs it true that for every positive integer $n$, a representation $n=pq+r$ with three pairwise distinct primes $p,q,r$ exists exactly when $n\\notin E$?",
+          "title": "Zumkeller’s completeness conjecture for OEIS A100952",
+          "value": "Determines the full set of exceptions to representing a positive integer as the product of two primes plus a third prime, with all three primes distinct."
+        },
+        "zh": {
+          "statement": "令\n\n$$\n\\begin{aligned}\nE=\\{&1,2,3,4,5,6,7,8,9,10,12,\\\\\n    &14,15,16,18,20,24,30,36,42,60\\}.\n\\end{aligned}\n$$\n\n对每个正整数 $n$，是否恰在 $n\\notin E$ 时，存在三个两两不同的素数 $p,q,r$ 使得 $n=pq+r$？",
+          "title": "Zumkeller 的 OEIS A100952 数列完备性猜想",
+          "value": "确定哪些正整数无法表示成两个素数的乘积加上第三个素数，其中三个素数必须两两不同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Reinhard Zumkeller"
+        ],
+        "locator": "A100952, sequence name and data, and the first conjecture in COMMENTS, “Conjecture: the sequence is complete.”",
+        "path": "README.md",
+        "prior_credit": "OEIS lists Reinhard Zumkeller as the entry author. Jonathan Vos Post credits Zumkeller with the conjecture in the following comment, where Vos Post poses his own question about a logarithmic bound.",
+        "revision": "c320d06b4be2672c9103a9930def9bb48b195ef8",
+        "sha256": "1e9ac5b20ce0e83e40d7fc75d7fdd2231e6e138af56a1d8582d07f52dbaeb97f"
+      },
+      "state": "preparing",
+      "target_digest": "d7c11251b44a6c564f225fee58e04495bd9a826eccd62ade528e5167d12a0f50"
+    }
+  }
 }
