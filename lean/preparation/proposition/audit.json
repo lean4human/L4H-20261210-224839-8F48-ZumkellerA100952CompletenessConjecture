@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The list starts at one and ends at sixty. It includes sixty and leaves eleven and sixty-one outside.",
+      "clause": "exception-set",
+      "conclusion": "The last line of the target uses nonmembership of this list as the right-hand side of the equivalence.",
+      "definitions": "The twenty-one entries in the display reproduce the order and values of OEIS A100952 DATA, and Lean uses them as a natural-number list.",
+      "dependencies": "Lean uses ordinary membership in a finite list of natural numbers. For this fixed list it agrees with membership in the displayed set.",
+      "hypotheses": "The universal statement tests each positive integer against this fixed set. Membership supplies a condition inside the equivalence.",
+      "nonvacuity": "The list and its complement each have positive members, so both membership cases of the equivalence arise.",
+      "quantifiers": "The displayed exception set is a single fixed object used for every positive integer in the universal claim.",
+      "scope_and_credit": "The values come from the DATA field of the sequence entry attributed to Reinhard Zumkeller.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the stated domain. One is the first tested integer and is a listed exception.",
+      "clause": "positive-universal-domain",
+      "conclusion": "For each admissible integer the target asks for the full equivalence between representation and omission from the exception set.",
+      "definitions": "The positive integers of the manuscript are exactly the natural numbers that satisfy the strict inequality with zero.",
+      "dependencies": "The domain uses the ordinary ordering on natural numbers. The source OFFSET starts its positive sequence at index one.",
+      "hypotheses": "Positivity is the sole restriction on the input. The statement includes positive integers of either parity and every size.",
+      "nonvacuity": "For example, the input eleven meets the domain condition and has the product of two and three plus five as a representation.",
+      "quantifiers": "Lean universally quantifies the natural number under consideration and places positivity ahead of the entire equivalence.",
+      "scope_and_credit": "The quantifier expresses Zumkeller’s sequence completeness question over all positive integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest three different primes give a valid representation of eleven using two and three as factors and five as the addend.",
+      "clause": "prime-product-plus-prime",
+      "conclusion": "A witness triple establishes exactly the representation predicate used in the informal question and the Lean target.",
+      "definitions": "The equation forms the product of the first two primes and adds the third. Lean uses natural-number multiplication and addition.",
+      "dependencies": "The predicate uses Mathlib natural-number primality and the ordinary arithmetic operations on natural numbers.",
+      "hypotheses": "All three witnesses must be prime and pairwise distinct. Their prime status implies the positive integer condition in the manuscript.",
+      "nonvacuity": "The witnesses two, three, and five for eleven show that the representation predicate can hold under the stated hypotheses.",
+      "quantifiers": "For a fixed input the three prime witnesses are existentially quantified inside the left-hand side of the equivalence.",
+      "scope_and_credit": "The product-plus-prime predicate with distinct primes comes directly from the OEIS sequence name.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OEIS illustrates the restriction at sixty, whose prime-plus-semiprime partitions each use only two distinct primes.",
+      "clause": "pairwise-distinct-primes",
+      "conclusion": "Only a triple satisfying all three inequalities counts toward existence of a representation in the target.",
+      "definitions": "The three comparisons cover the first and second primes, the first and third primes, and the second and third primes.",
+      "dependencies": "Lean conjoins the three ordinary natural-number inequalities with primality and the equation.",
+      "hypotheses": "Each witness satisfies natural-number primality, and every pair of witnesses must consist of different values.",
+      "nonvacuity": "The primes two, three, and five satisfy all three comparisons at once and represent eleven.",
+      "quantifiers": "The inequalities constrain the three witnesses chosen for each representation of an input.",
+      "scope_and_credit": "This hypothesis is given in the name of Zumkeller’s entry and illustrated in its EXAMPLE section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a listed value such as sixty, the equivalence requires absence of a representation. At sixty-one it requires a representation.",
+      "clause": "representation-iff-outside",
+      "conclusion": "Both implications are present. A representation excludes membership, and every positive input outside the list must admit a representation.",
+      "definitions": "The left side is the prime representation predicate and the right side is nonmembership of the complete proposed exception list.",
+      "dependencies": "The conclusion uses the ordinary Lean biconditional and list nonmembership. Its dependencies are the fixed list and the prime representation predicate.",
+      "hypotheses": "The equivalence applies under positivity of the input, and prime witness constraints stay inside the existential representation.",
+      "nonvacuity": "The positive inputs eleven and sixty exercise the two membership cases. The product of two and three plus five witnesses the eleven case.",
+      "quantifiers": "The biconditional sits within the universal positive-input scope, and only the representation side binds the prime witnesses.",
+      "scope_and_credit": "The first COMMENTS conjecture is attributed to Zumkeller by the entry author line and the following signed Vos Post comment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6cb087231ede997d284a40030464dfc24f800858fe24e8e48c6da6eb3d37ab07",
+  "repository": "lean4human/L4H-20261210-224839-8F48-ZumkellerA100952CompletenessConjecture",
+  "reviewer_operation": "site-review-KgI_2UvNpMfrVKXA0uSwZaxnKlKfiJEL9G879mCYg3Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS copy gives the representation in NAME, gives the twenty-one proposed exceptions in DATA, and asks whether the sequence is complete in the first COMMENTS conjecture. The frozen statement retains positive universal scope, existential prime witnesses, all three pairwise inequalities, the product-plus-prime equation, and both directions of the exception-set characterization. The next two comments pose separately attributable questions with a logarithmic bound and with subtraction, respectively.",
+  "source_digest": "1e9ac5b20ce0e83e40d7fc75d7fdd2231e6e138af56a1d8582d07f52dbaeb97f",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\n\\begin{aligned}\nE=\\{&1,2,3,4,5,6,7,8,9,10,12,\\\\\n    &14,15,16,18,20,24,30,36,42,60\\}.\n\\end{aligned}\n$$",
+      "id": "exception-set",
+      "lean_fragment": "      n ∉ ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12,\n        14, 15, 16, 18, 20, 24, 30, 36, 42, 60] : List ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every positive integer $n$,",
+      "id": "positive-universal-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a representation $n=pq+r$ with three pairwise distinct primes $p,q,r$ exists",
+      "id": "prime-product-plus-prime",
+      "lean_fragment": "    ((∃ p q r : ℕ,\n        Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧\n          p ≠ q ∧ p ≠ r ∧ q ≠ r ∧ n = p * q + r) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The prime variables are positive integers and satisfy $p\\ne q$, $p\\ne r$, and $q\\ne r$.",
+      "id": "pairwise-distinct-primes",
+      "lean_fragment": "        Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧\n          p ≠ q ∧ p ≠ r ∧ q ≠ r ∧ n = p * q + r) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every positive integer $n$, a representation $n=pq+r$ with three pairwise distinct primes $p,q,r$ exists exactly when $n\\notin E$?",
+      "id": "representation-iff-outside",
+      "lean_fragment": "    ((∃ p q r : ℕ,\n        Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧\n          p ≠ q ∧ p ≠ r ∧ q ≠ r ∧ n = p * q + r) ↔\n      n ∉ ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12,\n        14, 15, 16, 18, 20, 24, 30, 36, 42, 60] : List ℕ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c320d06b4be2672c9103a9930def9bb48b195ef8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the conjecture as an equivalence for each positive integer. A representation by three pairwise distinct primes exists exactly when the integer is outside the listed exceptions.",
+      "credit": "Reinhard Zumkeller authored the OEIS A100952 entry dated November 23, 2004. In the following comment dated November 25, Jonathan Vos Post attributes the completeness conjecture to Zumkeller and poses a separate question with a logarithmic bound.",
+      "motivation": "Prime representations by a product of two primes and a third prime can fail when all three primes must be distinct. This conjecture asks whether the twenty-one entries of OEIS A100952 give all the failures among positive integers.",
+      "statement": "Let\n\n$$\n\\begin{aligned}\nE=\\{&1,2,3,4,5,6,7,8,9,10,12,\\\\\n    &14,15,16,18,20,24,30,36,42,60\\}.\n\\end{aligned}\n$$\n\nIs it true that for every positive integer $n$, a representation $n=pq+r$ with three pairwise distinct primes $p,q,r$ exists exactly when $n\\notin E$?",
+      "title": "Zumkeller’s completeness conjecture for OEIS A100952"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个正整数陈述一个双向条件。这个整数恰在所列例外之外时，才可以表示成两个素数的乘积加上第三个素数，且这三个素数两两不同。",
+      "credit": "整数数列在线百科全书 A100952 条目记载作者为 Reinhard Zumkeller，日期为二零零四年十一月二十三日。Jonathan Vos Post 在十一月二十五日的下一条评论中把完备性猜想归于 Zumkeller，并提出一项带对数上界的独立猜想。",
+      "motivation": "将正整数表示成两个素数的乘积加上第三个素数时，两两互异的条件会排除某些整数。这个猜想询问整数数列在线百科全书 A100952 条目列出的二十一项是否涵盖全部例外。",
+      "statement": "令\n\n$$\n\\begin{aligned}\nE=\\{&1,2,3,4,5,6,7,8,9,10,12,\\\\\n    &14,15,16,18,20,24,30,36,42,60\\}.\n\\end{aligned}\n$$\n\n对每个正整数 $n$，是否恰在 $n\\notin E$ 时，存在三个两两不同的素数 $p,q,r$ 使得 $n=pq+r$？",
+      "title": "Zumkeller 的 OEIS A100952 数列完备性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224839-8F48-ZumkellerA100952CompletenessConjecture",
+  "review_scope": {
+    "boundary_cases": "Zero falls outside the domain, whereas one and sixty lie in the exception list. The question also applies to every positive integer above sixty.",
+    "correspondence": {
+      "conclusion": "For every positive integer, existence of the specified prime representation is equivalent to being outside the displayed collection of exceptions.",
+      "correspondence": "The target expresses positivity explicitly on a natural input, builds the representation from three existentially quantified natural primes, and uses nonmembership of the literal twenty-one-element list.",
+      "definitions": "The exception set is the finite collection given by the source DATA. A representation consists of two prime factors and a prime addend with all three primes pairwise distinct.",
+      "hypotheses": "The input ranges over all positive integers. The existential witnesses are natural primes and hence positive, and the three inequalities implement pairwise distinctness.",
+      "reviewer": "site-review-KgI_2UvNpMfrVKXA0uSwZaxnKlKfiJEL9G879mCYg3Y",
+      "scope": "The frozen question covers Zumkeller’s original completeness conjecture. The same OEIS entry separately records Vos Post’s bound on the prime addend and Seidov’s conjecture using subtraction.",
+      "source_statement": "OEIS A100952 defines the integers lacking a representation as the product of two primes plus a third distinct prime, lists twenty-one values, and asks in its first COMMENTS conjecture whether that list is complete."
+    },
+    "dependencies": "The frozen target imports Mathlib for natural-number primality and uses ordinary arithmetic, list membership, and logic. The fixed Vos Post declaration addresses its own logarithmically bounded claim.",
+    "domains": "The input is a natural number with positive value. Each witness is a natural number satisfying Mathlib primality.",
+    "nonvacuity": "The input eleven is positive and outside the list. It is the product of two and three plus five, with all three primes different.",
+    "preparer": "site-publication-c320d06b4be2672c9103a9930def9bb48b195ef8",
+    "reviewer": "site-review-KgI_2UvNpMfrVKXA0uSwZaxnKlKfiJEL9G879mCYg3Y",
+    "source_sha256": "1e9ac5b20ce0e83e40d7fc75d7fdd2231e6e138af56a1d8582d07f52dbaeb97f",
+    "target_digest": "d7c11251b44a6c564f225fee58e04495bd9a826eccd62ade528e5167d12a0f50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Reinhard Zumkeller"
+    ],
+    "locator": "A100952, sequence name and data, and the first conjecture in COMMENTS, “Conjecture: the sequence is complete.”",
+    "path": "README.md",
+    "prior_credit": "OEIS lists Reinhard Zumkeller as the entry author. Jonathan Vos Post credits Zumkeller with the conjecture in the following comment, where Vos Post poses his own question about a logarithmic bound.",
+    "revision": "c320d06b4be2672c9103a9930def9bb48b195ef8",
+    "sha256": "1e9ac5b20ce0e83e40d7fc75d7fdd2231e6e138af56a1d8582d07f52dbaeb97f"
+  },
+  "source_digest": "1e9ac5b20ce0e83e40d7fc75d7fdd2231e6e138af56a1d8582d07f52dbaeb97f",
+  "sources": {
+    "README.md": {
+      "sha256": "1e9ac5b20ce0e83e40d7fc75d7fdd2231e6e138af56a1d8582d07f52dbaeb97f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ((∃ p q r : ℕ,\n        Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧\n          p ≠ q ∧ p ≠ r ∧ q ≠ r ∧ n = p * q + r) ↔\n      n ∉ ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12,\n        14, 15, 16, 18, 20, 24, 30, 36, 42, 60] : List ℕ))\n",
+    "state": "preparing",
+    "target_digest": "d7c11251b44a6c564f225fee58e04495bd9a826eccd62ade528e5167d12a0f50"
+  },
+  "target_id": "proposition"
+}
